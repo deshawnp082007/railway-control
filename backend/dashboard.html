@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RailSafe AI Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: #00ffc6;
+    }
+
+    .alert-box {
+      margin: 20px auto;
+      width: 80%;
+      background: rgba(255,255,255,0.08);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,255,198,0.2);
+    }
+
+    .alert {
+      background: #ff0033;
+      margin: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% {opacity:1;}
+      50% {opacity:0.5;}
+      100% {opacity:1;}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚆 RailSafe AI — Live Safety Monitoring</h1>
+
+<div class="alert-box">
+  <h2>🚨 LIVE ALERTS</h2>
+  <div id="alerts"></div>
+</div>
+
+<script>
+async function loadAlerts() {
+  let res = await fetch('/alerts');
+  let data = await res.json();
+
+  let html = "";
+  data.reverse().forEach(a => {
+    html += `<div class="alert">⚠ ${a.alert} — ${a.duration}s</div>`;
+  });
+
+  document.getElementById("alerts").innerHTML = html;
+}
+
+setInterval(loadAlerts, 1000);
+</script>
+
+</body>
+</html>
